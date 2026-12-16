@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PDF-RAG-Assistant — ask questions about your PDF documents with retrieval-augmented generation.">
+<title>PDF-RAG-Assistant | Project Showcase</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#172238;--line:#263550;--text:#eef3ff;--muted:#a6b3ca;--accent:#8bafff;--mint:#7ce4c2;--amber:#f6c66b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1d3154 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--mint)}nav .links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+.hero{padding:88px 0 68px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}.eyebrow{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-.045em;margin:16px 0 22px}.hero h1 em{font-style:normal;color:var(--accent)}.lead{font-size:18px;color:var(--muted);max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;border:1px solid var(--line);font-weight:700}.btn.primary{background:var(--accent);color:#091326;border-color:var(--accent)}.btn.secondary{color:var(--text);background:#ffffff08}
+.preview{background:linear-gradient(145deg,#172641,#10192b);border:1px solid #344665;border-radius:18px;padding:22px;box-shadow:0 24px 80px #0006}.window{display:flex;gap:6px;margin-bottom:18px}.dot{width:8px;height:8px;border-radius:50%;background:#6e7e99}.mocklabel{font-size:12px;color:var(--muted);margin:15px 0 7px}.mockbox{background:#0b1425;border:1px solid #2c3e5c;border-radius:10px;padding:13px;color:#dfe8fa}.answer{border-left:3px solid var(--mint);padding-left:13px;margin-top:12px}.tag{display:inline-block;font-size:11px;color:var(--mint);border:1px solid #347b6a;border-radius:99px;padding:3px 9px;margin:3px 5px 0 0}
+section{padding:58px 0;border-top:1px solid var(--line)}.sectionhead{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:26px}.sectionhead h2{font-size:30px;letter-spacing:-.03em;margin:6px 0}.sectionhead p{max-width:520px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:21px}.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}.num{font-size:12px;color:var(--mint);font-weight:800;letter-spacing:.1em}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.step{padding:16px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:center}.step b{display:block;font-size:14px}.step small{color:var(--muted);font-size:12px}
+.stack{display:flex;flex-wrap:wrap;gap:9px}.pill{background:#182640;border:1px solid #304463;color:#dce7fa;border-radius:99px;padding:7px 12px;font-size:13px}
+.notice{border:1px solid #6c552c;background:#241f17;color:#f8dfaa;padding:15px 18px;border-radius:12px;font-size:14px;margin:18px 0 0}
+.evidence{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.evidence .card{min-height:190px;display:flex;flex-direction:column}.status{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:800}.evidence .card p{margin-bottom:18px}.evidence .card a{margin-top:auto;font-size:14px;font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.shot{aspect-ratio:4/3;border:1px dashed #405574;border-radius:12px;background:linear-gradient(135deg,#17243a,#10192a);display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:var(--muted);font-size:13px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metric{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.metric strong{font-size:27px;display:block;color:var(--amber)}.metric span{font-size:13px;color:var(--muted)}
+footer{padding:30px 0 45px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:58px 0}.grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.hero h1{font-size:48px}}
+@media(max-width:540px){nav .links{display:none}.grid,.evidence,.metrics{grid-template-columns:1fr}.sectionhead{display:block}.flow{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1120px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="brand">PDF<span>-</span>RAG-Assistant</div><div class="links"><a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#evidence">Proof & Evidence</a><a href="#report">Report</a></div></nav>
+<header class="hero">
+<div>
+<div class="eyebrow">AI project showcase</div>
+<h1>Ask your PDFs.<br><em>Get grounded answers.</em></h1>
+<p class="lead">A Retrieval-Augmented Generation application that lets users upload PDF documents, retrieve relevant passages, and ask questions using an OpenAI language model.</p>
+<div class="actions">
+<a class="btn primary" href="#evidence">View project evidence</a>
+<a class="btn secondary" href="#architecture">Explore architecture</a>
+</div>
+<p style="color:var(--muted);font-size:13px;margin-top:24px">Maintainer: <strong style="color:var(--text)">EHTISHAM SIDDIQUI</strong></p>
+</div>
+<div class="preview" aria-label="Illustrative product interface preview">
+<div class="window"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+<div class="eyebrow">Document assistant</div>
+<div class="mocklabel">Uploaded document</div><div class="mockbox">📄 product-guide.pdf <span style="float:right;color:var(--mint)">Ready</span></div>
+<div class="mocklabel">Ask a question</div><div class="mockbox">What does the document say about the system requirements?</div>
+<div class="mocklabel">Retrieved context → generated response</div>
+<div class="mockbox answer">The assistant retrieves the most relevant document chunks and uses them as context for its response.<div><span class="tag">Retrieved context</span><span class="tag">Source-aware design</span></div></div>
+<p style="font-size:11px;color:var(--muted);margin:15px 0 0">Illustrative interface preview — replace with real application screenshots.</p>
+</div>
+</header>
+
+<section id="overview">
+<div class="sectionhead"><div><div class="eyebrow">01 / Overview</div><h2>What the project does</h2></div><p>PDF-RAG-Assistant is designed to make information inside PDF documents easier to search and query through natural language.</p></div>
+<div class="grid">
+<div class="card"><div class="num">01 — INGEST</div><h3>Upload a PDF</h3><p>The Streamlit interface accepts PDF uploads. The PDF loader extracts text for processing.</p></div>
+<div class="card"><div class="num">02 — INDEX</div><h3>Chunk and embed</h3><p>Extracted text is split into overlapping chunks and stored in a ChromaDB collection using OpenAI embeddings.</p></div>
+<div class="card"><div class="num">03 — RETRIEVE</div><h3>Find relevant context</h3><p>For a question, the retriever queries ChromaDB and returns up to five matching document chunks.</p></div>
+<div class="card"><div class="num">04 — GENERATE</div><h3>Generate an answer</h3><p>The retrieved context is passed into the question-answering flow, which calls the OpenAI chat model.</p></div>
+<div class="card"><div class="num">05 — VALIDATE</div><h3>Structure the output</h3><p>A Pydantic answer schema defines answer, sources, and confidence fields.</p></div>
+<div class="card"><div class="num">06 — REVIEW</div><h3>Verify with evidence</h3><p>Evaluation results, screenshots, and a demo recording should be added here after they are produced.</p></div>
+</div>
+</section>
+
+<section id="architecture">
+<div class="sectionhead"><div><div class="eyebrow">02 / Architecture</div><h2>How the RAG pipeline works</h2></div><p>The sequence below reflects the current repository implementation, not a claim of benchmark performance.</p></div>
+<div class="flow">
+<div class="step"><b>PDF upload</b><small>Streamlit UI</small></div><div class="step"><b>Text extraction</b><small>pypdf</small></div><div class="step"><b>Chunk + embed</b><small>500 chars / 100 overlap</small></div><div class="step"><b>Vector retrieval</b><small>ChromaDB · top 5</small></div><div class="step"><b>LLM response</b><small>OpenAI API</small></div>
+</div>
+<div style="margin-top:24px"><h3 style="font-size:16px">Technology used</h3><div class="stack"><span class="pill">Python</span><span class="pill">Streamlit</span><span class="pill">OpenAI API</span><span class="pill">ChromaDB</span><span class="pill">Pydantic</span><span class="pill">pypdf</span><span class="pill">python-dotenv</span></div></div>
+<div class="notice"><strong>Implementation accuracy:</strong> The inspected repository uses direct OpenAI and ChromaDB integrations. LangChain and Pinecone are not listed in its requirements. The current UI displays the answer result; a complete citation/evaluation interface still needs to be demonstrated and tested.</div>
+</section>
+
+<section id="evidence">
+<div class="sectionhead"><div><div class="eyebrow">03 / Proof & Evidence</div><h2>Project evidence</h2></div><p>Replace each pending item with genuine project artifacts before sharing this page as completed proof.</p></div>
+<div class="evidence">
+<div class="card"><div class="status">Pending · Add repository URL</div><h3>Public GitHub repository</h3><p>Link the public source repository with README, setup instructions, code, and license.</p><a href="#" onclick="alert('Edit index.html and replace this link with your public GitHub repository URL.');return false;">Add GitHub repository link →</a></div>
+<div class="card"><div class="status">Pending · Add 3–5 minute recording</div><h3>Demo video</h3><p>Record the real workflow: launch the app, upload a PDF, ask a question, inspect the answer, and show its supporting source passages.</p><a href="#" onclick="alert('Replace this with your demo video URL (YouTube, Drive, or other shareable link).');return false;">Add demo video link →</a></div>
+<div class="card"><div class="status">Pending · Add 8–10 screenshots</div><h3>Application screenshots</h3><p>Include upload screen, successful ingestion, question entry, answer output, retrieved sources, and evaluation views.</p><a href="#screenshots">Go to screenshot gallery →</a></div>
+<div class="card"><div class="status">Pending · Generate actual results</div><h3>Evaluation report (PDF)</h3><p>Document the test set, query count, scoring rubric, measured accuracy and relevance, failure cases, and mitigation changes.</p><a href="#report">See evaluation requirements →</a></div>
+<div class="card"><div class="status">Pending · Complete project write-up</div><h3>Project report</h3><p>Explain the problem, architecture, tools, chunking, embeddings, retrieval, prompting, limitations, and future improvements.</p><a href="#report">See report outline →</a></div>
+</div>
+</section>
+
+<section id="screenshots">
+<div class="sectionhead"><div><div class="eyebrow">04 / Screenshots</div><h2>Application walkthrough</h2></div><p>These are labeled placeholders, not fabricated screenshots. Replace them with captures from the running application.</p></div>
+<div class="gallery">
+<div class="shot">01 · Application home</div><div class="shot">02 · PDF upload</div><div class="shot">03 · Processing complete</div><div class="shot">04 · Ask a question</div><div class="shot">05 · Generated answer</div><div class="shot">06 · Source passages</div><div class="shot">07 · Different document/query</div><div class="shot">08 · Error / edge case</div><div class="shot">09 · Evaluation results</div><div class="shot">10 · Final review</div>
+</div>
+</section>
+
+<section id="report">
+<div class="sectionhead"><div><div class="eyebrow">05 / Evaluation & Report</div><h2>Make the claims measurable</h2></div><p>Do not publish a query count, accuracy percentage, or hallucination reduction until it has been measured and recorded.</p></div>
+<div class="metrics">
+<div class="metric"><strong>Not measured</strong><span>Evaluation query count — target in brief: 500+</span></div>
+<div class="metric"><strong>Not measured</strong><span>Answer accuracy and relevance</span></div>
+<div class="metric"><strong>Not measured</strong><span>Hallucination / unsupported-answer rate</span></div>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Evaluation report checklist</h3><p>Describe the 500+ query dataset, question categories, ground-truth answers, scoring method, retrieval relevance, answer correctness, unsupported claims, and fixes. Include actual measured results and examples.</p></div>
+<div class="card"><h3>Project report outline</h3><p>Problem statement · objectives · system architecture · PDF extraction · chunking strategy · embedding model · vector search · prompt design · answer schema · test methodology · results · limitations · future work.</p></div>
+<div class="card"><h3>Demo video outline</h3><p>Introduce the problem, show app launch, upload a sample PDF, ask several questions, inspect retrieved context, demonstrate a failure/edge case, and close with measured evaluation results.</p></div>
+</div>
+</section>
+<footer><div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><span>© EHTISHAM SIDDIQUI · PDF-RAG-Assistant</span><span>Project showcase · Update pending evidence before final submission</span></div></footer>
+</div>
+</body>
+</html>
