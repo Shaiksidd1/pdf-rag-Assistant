@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -22,6 +22,24 @@ section{padding:58px 0;border-top:1px solid var(--line)}.sectionhead{display:fle
 footer{padding:30px 0 45px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding:58px 0}.grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.hero h1{font-size:48px}}
 @media(max-width:540px){nav .links{display:none}.grid,.evidence,.metrics{grid-template-columns:1fr}.sectionhead{display:block}.flow{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1120px)}}
+.real-shot {
+    background: #121a2d;
+    border: 1px solid #263550;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.real-shot img {
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: contain;
+    background: #0b1020;
+    display: block;
+}
+.real-shot p {
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+}
 </style>
 </head>
 <body>
@@ -75,16 +93,66 @@ footer{padding:30px 0 45px;color:var(--muted);font-size:13px;border-top:1px soli
 <div class="evidence">
 <div class="card"><div class="status">Pending · Add repository URL</div><h3>Public GitHub repository</h3><p>Link the public source repository with README, setup instructions, code, and license.</p><a href="#" onclick="alert('Edit index.html and replace this link with your public GitHub repository URL.');return false;">Add GitHub repository link →</a></div>
 <div class="card"><div class="status">Pending · Add 3–5 minute recording</div><h3>Demo video</h3><p>Record the real workflow: launch the app, upload a PDF, ask a question, inspect the answer, and show its supporting source passages.</p><a href="#" onclick="alert('Replace this with your demo video URL (YouTube, Drive, or other shareable link).');return false;">Add demo video link →</a></div>
-<div class="card"><div class="status">Pending · Add 8–10 screenshots</div><h3>Application screenshots</h3><p>Include upload screen, successful ingestion, question entry, answer output, retrieved sources, and evaluation views.</p><a href="#screenshots">Go to screenshot gallery →</a></div>
+<div class="card"><div class="status">Available · 10 screenshots</div><h3>Application screenshots</h3><p>Include upload screen, successful ingestion, question entry, answer output, retrieved sources, and evaluation views.</p><a href="#screenshots">Go to screenshot gallery →</a></div>
 <div class="card"><div class="status">Pending · Generate actual results</div><h3>Evaluation report (PDF)</h3><p>Document the test set, query count, scoring rubric, measured accuracy and relevance, failure cases, and mitigation changes.</p><a href="#report">See evaluation requirements →</a></div>
 <div class="card"><div class="status">Pending · Complete project write-up</div><h3>Project report</h3><p>Explain the problem, architecture, tools, chunking, embeddings, retrieval, prompting, limitations, and future improvements.</p><a href="#report">See report outline →</a></div>
 </div>
 </section>
 
 <section id="screenshots">
-<div class="sectionhead"><div><div class="eyebrow">04 / Screenshots</div><h2>Application walkthrough</h2></div><p>These are labeled placeholders, not fabricated screenshots. Replace them with captures from the running application.</p></div>
+<div class="sectionhead"><div><div class="eyebrow">04 / Screenshots</div><h2>Application walkthrough</h2></div><p>Actual application screenshots demonstrating the PDF-RAG-Assistant workflow. Click any screenshot to enlarge it.</p></div>
 <div class="gallery">
-<div class="shot">01 · Application home</div><div class="shot">02 · PDF upload</div><div class="shot">03 · Processing complete</div><div class="shot">04 · Ask a question</div><div class="shot">05 · Generated answer</div><div class="shot">06 · Source passages</div><div class="shot">07 · Different document/query</div><div class="shot">08 · Error / edge case</div><div class="shot">09 · Evaluation results</div><div class="shot">10 · Final review</div>
+<div class="real-shot">
+    <a href="screenshots/01_home.png" target="_blank" rel="noopener">
+        <img src="screenshots/01_home.png" alt="01 · Application home" loading="lazy">
+    </a>
+    <p>01 · Application home</p>
+</div><div class="real-shot">
+    <a href="screenshots/02_upload.png" target="_blank" rel="noopener">
+        <img src="screenshots/02_upload.png" alt="02 · PDF upload" loading="lazy">
+    </a>
+    <p>02 · PDF upload</p>
+</div><div class="real-shot">
+    <a href="screenshots/03_processing.png" target="_blank" rel="noopener">
+        <img src="screenshots/03_processing.png" alt="03 · Processing complete" loading="lazy">
+    </a>
+    <p>03 · Processing complete</p>
+</div><div class="real-shot">
+    <a href="screenshots/04_question.png" target="_blank" rel="noopener">
+        <img src="screenshots/04_question.png" alt="04 · Ask a question" loading="lazy">
+    </a>
+    <p>04 · Ask a question</p>
+</div><div class="real-shot">
+    <a href="screenshots/05_answer.png" target="_blank" rel="noopener">
+        <img src="screenshots/05_answer.png" alt="05 · Generated answer" loading="lazy">
+    </a>
+    <p>05 · Generated answer</p>
+</div><div class="real-shot">
+    <a href="screenshots/06_sources.png" target="_blank" rel="noopener">
+        <img src="screenshots/06_sources.png" alt="06 · Source passages" loading="lazy">
+    </a>
+    <p>06 · Source passages</p>
+</div><div class="real-shot">
+    <a href="screenshots/07_different_query.png" target="_blank" rel="noopener">
+        <img src="screenshots/07_different_query.png" alt="07 · Different document/query" loading="lazy">
+    </a>
+    <p>07 · Different document/query</p>
+</div><div class="real-shot">
+    <a href="screenshots/08_edge_case.png" target="_blank" rel="noopener">
+        <img src="screenshots/08_edge_case.png" alt="08 · Error / edge case" loading="lazy">
+    </a>
+    <p>08 · Error / edge case</p>
+</div><div class="real-shot">
+    <a href="screenshots/09_evaluation.png" target="_blank" rel="noopener">
+        <img src="screenshots/09_evaluation.png" alt="09 · Evaluation results" loading="lazy">
+    </a>
+    <p>09 · Evaluation results</p>
+</div><div class="real-shot">
+    <a href="screenshots/10_final_review.png" target="_blank" rel="noopener">
+        <img src="screenshots/10_final_review.png" alt="10 · Final review" loading="lazy">
+    </a>
+    <p>10 · Final review</p>
+</div>
 </div>
 </section>
 
