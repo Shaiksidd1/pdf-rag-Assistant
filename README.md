@@ -149,3 +149,10 @@ This project includes the Mozilla Public License 2.0. The complete license text 
 
 **Maintainer:** EHTISHAM SIDDIQUI
 
+
+## Project Demo Video
+
+Watch the PDF-RAG-Assistant application demonstration covering PDF upload, document processing, AI-generated answers, source citations and evaluation results.
+
+[Watch Demo Video on Google Drive](https://drive.google.com/drive/folders/1SwmlblGVCape8zYH23f9ab9VTXiXnppB?usp=sharing)
+
